@@ -64,8 +64,8 @@ pnpm run test:e2e
 pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test:docs && pnpm run test:coverage && pnpm run build && pnpm run test:package && pnpm run test:harness && pnpm run test:db:pglite && node examples/database.mjs sqlite && node examples/database.mjs pglite && node examples/persistent-database.mjs sqlite && node examples/persistent-database.mjs pglite && pnpm run test:e2e
 ```
 
-For dependency maintenance, run `pnpm update --latest`, review the manifest and
-lockfile diff, then run `pnpm install --frozen-lockfile` and the full verification
+For dependency maintenance, use `pnpm update <package>@<version>` for each reviewed
+stable upgrade. Review the manifest and lockfile diff, then run `pnpm install --frozen-lockfile` and the full verification
 command above. Dependabot tracks GitHub Actions; pnpm package updates are
 maintained in the repository.
 

@@ -130,7 +130,6 @@ Apply a CORS rule to the bucket so browsers at your app origin can send the sign
 
 This JSON shape works in the [S3 CORS editor](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManageCorsUsing.html) and the [R2 dashboard CORS editor](https://developers.cloudflare.com/r2/buckets/cors/). Add other headers or methods if your application sends them. If you use a local development origin, add it explicitly.
 
-
 ### Errors, recovery, and diagnostics
 
 See [observability and recovery](observability.md) for typed errors, event hooks,
