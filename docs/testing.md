@@ -15,7 +15,7 @@ then run:
 pnpm test:storage:cf
 ```
 
-This uses `cf`, not Wrangler. It checks that r2.dev and custom domain public
+The `cf` command checks that r2.dev and custom domain public
 access are disabled, uploads a small PNG, downloads and compares every binary
 byte, deletes the test object, and requires provider HTTP 404/code 10007 on the
 next read. Each run uses a random `octoload-cli-harness/` key and a temporary
