@@ -1,11 +1,21 @@
-# Repository guidance
+# Octoload
 
 Octoload provides a browser upload client, Next.js/React Router handlers, and a
 PostgreSQL/SQLite schema and scaffold CLI. Start with [README.md](README.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md); storage variants are in [docs/integrations.md](docs/integrations.md).
 
+## Development and checks
+
 - Use Node 24+ and the exact pnpm version in `package.json`. Preserve the committed
   lockfile and workspace build/release-age policy.
+- For documentation, review links and commands. Use `pnpm test:docs` for README
+  examples. Run `pnpm test:harness` to check the storage harness locally.
+- Treat `pnpm test:storage:cf` as a live R2 test. It writes and deletes a temporary
+  object. Use a dedicated private test bucket and follow [testing](docs/testing.md).
+  Keep credentials out of logs and Git.
+
+## Package contracts
+
 - Keep root, `/client`, `/nextjs`, and `/react-router` exports compatible.
   Client code belongs in `src/client/`; server and storage code stays outside it.
 - Schema sources are `src/templates/upload-schema.ts` (PostgreSQL) and
@@ -21,7 +31,4 @@ PostgreSQL/SQLite schema and scaffold CLI. Start with [README.md](README.md) and
   Preserve offline migration generation and existing app DB files.
   SQLite connections must enable foreign
   keys; keep Date/boolean row values compatible and test generated migrations.
-- For README edits, run `pnpm test:docs` and check local links. It parses the
-  TypeScript/JSON examples and typechecks the browser component; uploads and
-  migrations still require an actual configured bucket and database.
 - Keep generated `dist/` and QA logs out of commits. Publish only when authorized.
