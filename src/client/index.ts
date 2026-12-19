@@ -84,10 +84,7 @@ export class UploadBatchError extends OctoloadError {
 
 export type UploadPhase = 'presign' | 'put' | 'checksum' | 'finalize';
 export type UploadRetry =
-  | 'never'
-  | 'restart-upload'
-  | 'retry-finalize'
-  | 'reconcile';
+  'never' | 'restart-upload' | 'retry-finalize' | 'reconcile';
 
 /** Safe metadata only: no filenames, storage keys, URLs, or exception causes. */
 export interface UploadEvent {
